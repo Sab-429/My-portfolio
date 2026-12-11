@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <!-- =====BOX ICONS===== -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <title>CareerBridge — Cloud-Native Placement Platform | Sabyasachi Portfolio</title>
+    <style>
+      /* ===== PLACEMENT PORTAL — PAGE-SPECIFIC STYLES =====
+         The shared sheet (assets/css/styles.css) provides the page shell
+         (header, project container, footer). This block keeps the SVG
+         diagrams, animated workflows, pills, tables and custom components
+         working exactly as before. ===== */
+      :root {
+        --bg: #ffffff;
+        --card: #fff;
+        --tx: #161a2b;
+        --mu: #5b6275;
+        --bd: #dfe3ee;
+        --acc: #4f46e5;
+        --acc2: #0ea5e9;
+        --ok: #16a34a;
+        --warn: #d97706;
+        --bad: #dc2626;
+        --box: #eef0ff;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1220;
+          --card: #181c30;
+          --tx: #e8eaf6;
+          --mu: #9aa2bf;
+          --bd: #2a2f4a;
+          --acc: #818cf8;
+          --acc2: #38bdf8;
+          --box: #232849;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0f1220;
+        --card: #181c30;
+        --tx: #e8eaf6;
+        --mu: #9aa2bf;
+        --bd: #2a2f4a;
+        --acc: #818cf8;
+        --acc2: #38bdf8;
+        --box: #232849;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        background: var(--bg);
+        color: var(--tx);
+        font: 16px / 1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+      /* Single-column stack: architecture sits full-width below project data */
+      .project__container {
+        grid-template-columns: 1fr;
+        max-width: 1024px;
+        margin: 0 auto;
+        gap: 2rem;
+      }
+      .project__data h1 {
+        font-size: clamp(28px, 5vw, 46px);
+        margin: 0 0 10px;
+        background: linear-gradient(90deg, var(--acc), var(--acc2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 18px;
+      }
+      .pill {
+        border: 1px solid var(--bd);
+        background: var(--card);
+        border-radius: 99px;
+        padding: 4px 12px;
+        font-size: 13px;
+      }
+      .sec-nav {
+        background: var(--bg);
+        border-bottom: 1px solid var(--bd);
+      }
+      .sec-nav .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+        padding: 8px 0;
+      }
+      .sec-nav a {
+        white-space: nowrap;
+        text-decoration: none;
+        color: var(--mu);
+        font-size: 14px;
+        padding: 4px 12px;
+        border-radius: 99px;
+      }
+      .sec-nav a:hover {
+        background: var(--box);
+        color: var(--tx);
+      }
+      h2 {
+        font-size: 26px;
+        margin: 0 0 6px;
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+      .lead {
+        color: var(--mu);
+        margin: 0 0 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+      svg text {
+        fill: var(--tx);
+        font: 600 13px system-ui, sans-serif;
+      }
+      svg .sub {
+        fill: var(--mu);
+        font-weight: 400;
+        font-size: 11px;
+      }
+      .bx {
+        fill: var(--box);
+        stroke: var(--acc);
+        stroke-width: 1.5;
+      }
+      .ln {
+        stroke: var(--bd);
+        stroke-width: 2;
+        fill: none;
+        stroke-dasharray: 5 5;
+        animation: dash 1.2s linear infinite;
+      }
+      @keyframes dash {
+        to {
+          stroke-dashoffset: -20;
+        }
+      }
+      .pk {
+        fill: var(--acc2);
+      }
+      .pk2 {
+        fill: var(--warn);
+      }
+      .pk3 {
+        fill: var(--ok);
+      }
+      .legend {
+        font-size: 13px;
+        color: var(--mu);
+        margin-top: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--bd);
+        vertical-align: top;
+      }
+      th {
+        color: var(--mu);
+        font-weight: 600;
+      }
+      code {
+        background: var(--box);
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-size: 13px;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .tab {
+        border: 1px solid var(--bd);
+        background: var(--card);
+        color: var(--tx);
+        border-radius: 99px;
+        padding: 6px 14px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--acc);
+        color: #fff;
+        border-color: var(--acc);
+      }
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: s;
+      }
+      .steps li {
+        counter-increment: s;
+        display: flex;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        opacity: 0.55;
+        transition: 0.4s;
+      }
+      .steps li::before {
+        content: counter(s);
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--box);
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .steps li.on {
+        opacity: 1;
+        background: var(--box);
+        border-color: var(--acc);
+        transform: translateX(6px);
+      }
+      .steps li.on::before {
+        background: var(--acc);
+        color: #fff;
+      }
+      .bar {
+        height: 6px;
+        border-radius: 9px;
+        background: var(--bd);
+        overflow: hidden;
+        margin-top: 12px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--acc), var(--acc2));
+      }
+      .pipe {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .st {
+        flex: 1 1 120px;
+        text-align: center;
+        padding: 12px 8px;
+        border-radius: 12px;
+        border: 1px solid var(--bd);
+        background: var(--card);
+        font-size: 13px;
+        animation: glow 6s infinite;
+      }
+      .st b {
+        display: block;
+        font-size: 20px;
+      }
+      .st:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .st:nth-child(3) {
+        animation-delay: 1s;
+      }
+      .st:nth-child(5) {
+        animation-delay: 2s;
+      }
+      .st:nth-child(7) {
+        animation-delay: 3s;
+      }
+      .st:nth-child(9) {
+        animation-delay: 4s;
+      }
+      .st:nth-child(11) {
+        animation-delay: 5s;
+      }
+      .ar {
+        color: var(--mu);
+      }
+      @keyframes glow {
+        0%,
+        14% {
+          border-color: var(--acc);
+          background: var(--box);
+          transform: translateY(-4px);
+        }
+        20%,
+        100% {
+          border-color: var(--bd);
+          background: var(--card);
+          transform: none;
+        }
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        border-radius: 6px;
+        padding: 1px 8px;
+        color: #fff;
+      }
+      .H {
+        background: var(--bad);
+      }
+      .M {
+        background: var(--warn);
+      }
+      .L {
+        background: var(--ok);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+      /* Footer override: keep the page's light-themed footer while using the
+         standard footer markup shared by the other project pages. */
+      footer.footer {
+        background: var(--bg) !important;
+        color: var(--mu) !important;
+        border: none !important;
+        backdrop-filter: none !important;
+        border-top: 1px solid var(--bd) !important;
+      }
+      footer.footer .footer__copy {
+        color: var(--mu) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="l-header">
+      <nav class="nav bd-grid">
+        <div>
+          <a href="../index.html" class="nav__logo">Sabyasachi</a>
+        </div>
+        <a href="../index.html#work" class="nav__link">
+          <i class="bx bx-left-arrow-alt"></i> Back to Projects
+        </a>
+      </nav>
+    </header>
+
+    <main class="l-main">
+      <section class="project section" id="project">
+        <div class="project__container bd-grid">
+          <div class="project__data">
+            <a href="../index.html#work" class="back-link">
+              <i class="bx bx-left-arrow-alt"></i> Back to Projects
+            </a>
+            <h1 class="project__title">CareerBridge — Placement Management Platform</h1>
+            <p class="project__description lead">
+              A cloud-native, three-tier placement platform built with React, Go (Gin), and a Python worker.
+              Provisioned on AWS with Terraform and Amazon EKS, delivered through GitHub Actions and
+              Argo CD GitOps, and backed by RDS PostgreSQL, ElastiCache Redis, and Amazon EFS.
+            </p>
+            <div class="pills">
+              <span class="pill">React 19</span>
+              <span class="pill">Go 1.25 + Gin</span>
+              <span class="pill">Python worker</span>
+              <span class="pill">PostgreSQL 16</span>
+              <span class="pill">Redis 7</span>
+              <span class="pill">Docker</span>
+              <span class="pill">Amazon EKS</span>
+              <span class="pill">Terraform</span>
+              <span class="pill">Amazon ECR</span>
+              <span class="pill">GitHub Actions</span>
+              <span class="pill">Argo CD / GitOps</span>
+              <span class="pill">ALB + ACM</span>
+              <span class="pill">RDS + ElastiCache + EFS</span>
+            </div>
+            <div class="sec-nav">
+              <div class="wrap">
+                <a href="#arch">Application</a>
+                <a href="#cloudarch">AWS Architecture</a>
+                <a href="#iac">Terraform</a>
+                <a href="#cicd">CI/CD + GitOps</a>
+                <a href="#stack">Tech stack</a>
+                <a href="#data">Data model</a>
+                <a href="#flows">Workflows</a>
+                <a href="#k8s">EKS Runtime</a>
+                <a href="#ops">Operations</a>
+              </div>
+            </div>
+          </div>
+
+          <section id="arch">
+              <h2>1. Application architecture</h2>
+              <p class="lead">The application is split into frontend, API, and background-worker components. The browser reaches the frontend through the public load-balancing layer; API and file routes are forwarded to the Go service. The API and worker share persistent file storage.</p>
+              <div class="card scroll">
+              <svg viewBox="0 0 900 390" role="img" aria-label="Animated architecture diagram">
+              <path id="a1" class="ln" d="M130,180H170"/><path id="a2" class="ln" d="M290,180H340"/>
+              <path id="a3" class="ln" d="M460,180C520,180 520,78 600,78"/><path id="a4" class="ln" d="M460,180H600"/>
+              <path id="a5" class="ln" d="M460,180C520,180 520,338 600,338"/><path id="a6" class="ln" d="M720,180H760"/>
+              <path id="a7" class="ln" d="M820,208C820,300 780,338 720,338"/>
+              <g><rect class="bx" x="10" y="152" width="120" height="56" rx="10"/><text x="70" y="177" text-anchor="middle">Browser</text><text class="sub" x="70" y="194" text-anchor="middle">React SPA</text></g>
+              <g><rect class="bx" x="170" y="152" width="120" height="56" rx="10"/><text x="230" y="177" text-anchor="middle">Nginx</text><text class="sub" x="230" y="194" text-anchor="middle">:80 static + proxy</text></g>
+              <g><rect class="bx" x="340" y="152" width="120" height="56" rx="10"/><text x="400" y="177" text-anchor="middle">Go API (Gin)</text><text class="sub" x="400" y="194" text-anchor="middle">:8080 REST + JWT</text></g>
+              <g><rect class="bx" x="600" y="50" width="120" height="56" rx="10"/><text x="660" y="75" text-anchor="middle">PostgreSQL</text><text class="sub" x="660" y="92" text-anchor="middle">GORM · :5432</text></g>
+              <g><rect class="bx" x="600" y="152" width="120" height="56" rx="10"/><text x="660" y="177" text-anchor="middle">Redis</text><text class="sub" x="660" y="194" text-anchor="middle">tasks:worker queue</text></g>
+              <g><rect class="bx" x="600" y="310" width="120" height="56" rx="10"/><text x="660" y="335" text-anchor="middle">Storage</text><text class="sub" x="660" y="352" text-anchor="middle">pfps / resumes / logos</text></g>
+              <g><rect class="bx" x="760" y="152" width="120" height="56" rx="10"/><text x="820" y="177" text-anchor="middle">Python Worker</text><text class="sub" x="820" y="194" text-anchor="middle">BRPop · resume · email</text></g>
+              <text class="sub" x="40" y="30">public network: Nginx + API</text><text class="sub" x="560" y="30">internal network: Postgres, Redis, API, Worker</text>
+              <circle class="pk" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M130,180H170 M170,180H290"/></circle>
+              <circle class="pk" r="5"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#a2"/></animateMotion></circle>
+              <circle class="pk" r="5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#a3"/></animateMotion></circle>
+              <circle class="pk2" r="5"><animateMotion dur="2.4s" begin=".3s" repeatCount="indefinite"><mpath href="#a4"/></animateMotion></circle>
+              <circle class="pk2" r="5"><animateMotion dur="2.4s" begin="1.5s" repeatCount="indefinite"><mpath href="#a6"/></animateMotion></circle>
+              <circle class="pk3" r="5"><animateMotion dur="3s" begin=".9s" repeatCount="indefinite"><mpath href="#a5"/></animateMotion></circle>
+              <circle class="pk3" r="5"><animateMotion dur="3s" begin="1.8s" repeatCount="indefinite"><mpath href="#a7"/></animateMotion></circle>
+              </svg>
+              <div class="legend"><span style="color:var(--acc2)">●</span> HTTP / SQL &nbsp; <span style="color:var(--warn)">●</span> queue tasks &nbsp; <span style="color:var(--ok)">●</span> file I/O. In the AWS deployment, the API and worker are intended to mount the same EFS-backed persistent storage path; verify app-user write permissions and persistence across pod replacement.</div>
+              </div>
+            </section>
+
+            <section id="cloudarch">
+              <h2>2. Complete AWS cloud architecture</h2>
+              <p class="lead">The application runs on Amazon EKS inside a Terraform-provisioned VPC. GitHub Actions publishes immutable images to ECR; Argo CD watches the separate GitOps repository and reconciles Kubernetes resources. Cloudflare provides DNS, while the AWS ALB and ACM handle public HTTPS delivery.</p>
+              <div class="card scroll">
+                <svg viewBox="0 0 1100 690" role="img" aria-label="Complete CareerBridge AWS architecture">
+                  <defs>
+                    <marker id="arrCloud" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--acc)"/></marker>
+                    <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="var(--ok)"/></marker>
+                  </defs>
+                  <!-- CI / GitOps -->
+                  <rect x="18" y="18" width="1064" height="135" rx="14" fill="var(--box)" stroke="var(--acc)" stroke-width="1.5"/>
+                  <text x="38" y="43">SOURCE CONTROL &amp; DELIVERY PIPELINE</text>
+                  <g>
+                    <rect class="bx" x="38" y="62" width="150" height="62" rx="9"/><text x="113" y="87" text-anchor="middle">GitHub App Repo</text><text class="sub" x="113" y="105" text-anchor="middle">source + workflows</text>
+                    <rect class="bx" x="235" y="62" width="150" height="62" rx="9"/><text x="310" y="87" text-anchor="middle">GitHub Actions</text><text class="sub" x="310" y="105" text-anchor="middle">test + Docker build</text>
+                    <rect class="bx" x="432" y="62" width="150" height="62" rx="9"/><text x="507" y="87" text-anchor="middle">AWS OIDC / STS</text><text class="sub" x="507" y="105" text-anchor="middle">temporary IAM role</text>
+                    <rect class="bx" x="629" y="62" width="150" height="62" rx="9"/><text x="704" y="87" text-anchor="middle">Amazon ECR</text><text class="sub" x="704" y="105" text-anchor="middle">SHA-tagged images</text>
+                    <rect class="bx" x="826" y="62" width="220" height="62" rx="9"/><text x="936" y="87" text-anchor="middle">GitOps Repository</text><text class="sub" x="936" y="105" text-anchor="middle">updated image tags + manifests</text>
+                  </g>
+                  <path class="ln" d="M188 93H235 M385 93H432 M582 93H629 M779 93H826"/>
+                  <!-- Terraform / AWS -->
+                  <rect x="18" y="180" width="1064" height="485" rx="14" fill="none" stroke="var(--bd)" stroke-width="2"/>
+                  <text x="38" y="207">AWS ACCOUNT · ap-south-1</text>
+                  <rect x="38" y="224" width="1024" height="420" rx="13" fill="rgba(14,165,233,.035)" stroke="var(--acc2)" stroke-width="1.5"/>
+                  <text x="58" y="249">AMAZON VPC · Terraform-managed networking, IAM and security groups</text>
+                  <!-- Public -->
+                  <rect x="58" y="267" width="984" height="82" rx="10" fill="rgba(22,163,74,.055)" stroke="var(--ok)" stroke-dasharray="5 4"/>
+                  <text x="76" y="289">PUBLIC ENTRY</text>
+                  <rect class="bx" x="85" y="301" width="170" height="37" rx="8"/><text x="170" y="324" text-anchor="middle">Cloudflare DNS</text>
+                  <rect class="bx" x="360" y="301" width="210" height="37" rx="8"/><text x="465" y="324" text-anchor="middle">AWS Application LB</text>
+                  <rect class="bx" x="675" y="301" width="180" height="37" rx="8"/><text x="765" y="324" text-anchor="middle">ACM TLS Certificate</text>
+                  <path class="ln" d="M255 319H360 M570 319H675"/>
+                  <!-- Private -->
+                  <rect x="58" y="367" width="625" height="253" rx="10" fill="rgba(79,70,229,.045)" stroke="var(--acc)" stroke-dasharray="5 4"/>
+                  <text x="76" y="391">PRIVATE SUBNETS · EKS DATA PLANE</text>
+                  <rect class="bx" x="85" y="410" width="160" height="54" rx="8"/><text x="165" y="433" text-anchor="middle">Amazon EKS</text><text class="sub" x="165" y="450" text-anchor="middle">Kubernetes control plane</text>
+                  <rect class="bx" x="290" y="410" width="170" height="54" rx="8"/><text x="375" y="433" text-anchor="middle">EC2 Node Group</text><text class="sub" x="375" y="450" text-anchor="middle">worker compute</text>
+                  <rect class="bx" x="505" y="410" width="145" height="54" rx="8"/><text x="577" y="433" text-anchor="middle">Argo CD</text><text class="sub" x="577" y="450" text-anchor="middle">GitOps controller</text>
+                  <path class="ln" d="M245 437H290 M460 437H505"/>
+                  <rect class="bx" x="85" y="493" width="160" height="54" rx="8"/><text x="165" y="516" text-anchor="middle">Frontend Pods</text><text class="sub" x="165" y="533" text-anchor="middle">React + Nginx</text>
+                  <rect class="bx" x="290" y="493" width="160" height="54" rx="8"/><text x="370" y="516" text-anchor="middle">Go API Pods</text><text class="sub" x="370" y="533" text-anchor="middle">Gin · REST · JWT</text>
+                  <rect class="bx" x="495" y="493" width="160" height="54" rx="8"/><text x="575" y="516" text-anchor="middle">Python Worker</text><text class="sub" x="575" y="533" text-anchor="middle">async jobs</text>
+                  <path class="ln" d="M165 464V493 M375 464V493 M577 464V493"/>
+                  <!-- data -->
+                  <rect x="713" y="367" width="329" height="253" rx="10" fill="rgba(217,119,6,.045)" stroke="var(--warn)" stroke-dasharray="5 4"/>
+                  <text x="731" y="391">MANAGED DATA &amp; SHARED STORAGE</text>
+                  <rect class="bx" x="742" y="410" width="270" height="48" rx="8"/><text x="877" y="431" text-anchor="middle">Amazon RDS PostgreSQL</text><text class="sub" x="877" y="447" text-anchor="middle">relational application data</text>
+                  <rect class="bx" x="742" y="481" width="270" height="48" rx="8"/><text x="877" y="502" text-anchor="middle">ElastiCache Redis</text><text class="sub" x="877" y="518" text-anchor="middle">cache / task queue integration</text>
+                  <rect class="bx" x="742" y="552" width="270" height="48" rx="8"/><text x="877" y="573" text-anchor="middle">Amazon EFS</text><text class="sub" x="877" y="589" text-anchor="middle">shared uploaded files</text>
+                  <path class="ln" d="M450 520H700V434H742 M655 520H700V505H742 M655 530H700V576H742"/>
+                  <text class="sub" x="75" y="638">CloudWatch: configured logs, metrics, dashboards and alarms across supported AWS resources</text>
+                  <path class="ln" d="M936 124V166H1050V644H1020"/>
+                  <text class="sub" x="810" y="165">Terraform provisions AWS foundation</text>
+                </svg>
+                <div class="legend">Solid boxes represent platform components. Dashed arrows show delivery or traffic paths. The ALB is internet-facing; database/cache/storage access is restricted by security groups. Cloudflare is the DNS provider; Route 53 is not assumed.</div>
+              </div>
+              <div class="grid" style="margin-top:14px">
+                <div class="card"><h3>Networking</h3>Amazon VPC, public/private subnets, route tables, Internet Gateway, optional NAT Gateway, and security groups. ALB is public; worker nodes and data services use private network paths.</div>
+                <div class="card"><h3>Compute &amp; containers</h3>Amazon EKS manages Kubernetes; EC2 managed nodes provide compute; ECR stores backend, frontend, and worker images.</div>
+                <div class="card"><h3>Data services</h3>RDS PostgreSQL stores relational records; ElastiCache Redis supports cache/queue operations; EFS provides shared persistent files.</div>
+                <div class="card"><h3>Identity &amp; security</h3>GitHub OIDC → STS → IAM role for CI; node IAM permissions for ECR pulls; workload IAM permissions for AWS controllers; Kubernetes RBAC and security groups.</div>
+                <div class="card"><h3>EFS validation item</h3>The EFS filesystem, mount targets, CSI driver, and PVC were verified, but the application user (UID 1000) previously failed a write test against the root directory. Validate an EFS Access Point with the app UID/GID and retest writes from both API and worker pods.</div>
+                <div class="card"><h3>DNS / HTTPS validation item</h3>The ACM certificate was previously in <code>PENDING_VALIDATION</code>, and public DNS returned NXDOMAIN for its validation CNAME. Confirm the authoritative nameservers and publish the validation CNAME in the active DNS zone before treating HTTPS as live.</div>
+              </div>
+            </section>
+
+            <section id="iac">
+              <h2>3. Infrastructure provisioning — Terraform workflow</h2>
+              <p class="lead">Terraform defines and provisions the AWS foundation. It is a separate lifecycle from application image builds: infrastructure changes are planned and applied through Terraform, while application releases flow through CI and GitOps.</p>
+              <div class="card">
+                <div class="pipe">
+                  <div class="st"><b>①</b>Terraform code</div><span class="ar">→</span>
+                  <div class="st"><b>②</b>Provider + IAM</div><span class="ar">→</span>
+                  <div class="st"><b>③</b>VPC + subnets</div><span class="ar">→</span>
+                  <div class="st"><b>④</b>EKS + EC2 nodes</div><span class="ar">→</span>
+                  <div class="st"><b>⑤</b>ECR + data services</div><span class="ar">→</span>
+                  <div class="st"><b>⑥</b>Outputs + kubeconfig</div>
+                </div>
+                <p class="legend">Terraform provisions IAM, VPC networking, EKS, node capacity, ECR repositories, RDS, ElastiCache, and EFS according to the active configuration. Review <code>terraform plan</code> before every apply; do not treat <code>destroy</code> as a stop/start operation.</p>
+              </div>
+              <div class="grid" style="margin-top:14px">
+                <div class="card"><h3>Network foundation</h3>VPC CIDR, availability zones, public/private subnet placement, routing, gateways, and security groups establish connectivity and isolation.</div>
+                <div class="card"><h3>EKS foundation</h3>Terraform creates the EKS control plane, IAM roles/policies, and EC2 managed node group. Kubernetes workloads are deployed after cluster access is configured.</div>
+                <div class="card"><h3>State and safety</h3>Use a protected remote state backend with locking where configured, secure state access, review plans, and keep credentials out of Terraform files and Git.</div>
+              </div>
+            </section>
+
+            <section id="cicd">
+              <h2>4. CI/CD workflow — GitHub Actions + ECR + Argo CD</h2>
+              <p class="lead">Two repositories have separate responsibilities: the application repository builds and publishes images; the GitOps repository declares the Kubernetes deployment state. Argo CD continuously compares that desired state with the live EKS cluster.</p>
+              <div class="card scroll">
+                <svg viewBox="0 0 1000 270" role="img" aria-label="CI and GitOps deployment workflow">
+                  <rect class="bx" x="15" y="78" width="145" height="68" rx="10"/><text x="87" y="105" text-anchor="middle">App Git Repo</text><text class="sub" x="87" y="124" text-anchor="middle">push / pull request</text>
+                  <rect class="bx" x="205" y="78" width="145" height="68" rx="10"/><text x="277" y="105" text-anchor="middle">GitHub Actions</text><text class="sub" x="277" y="124" text-anchor="middle">tests + build</text>
+                  <rect class="bx" x="395" y="78" width="145" height="68" rx="10"/><text x="467" y="105" text-anchor="middle">AWS OIDC / STS</text><text class="sub" x="467" y="124" text-anchor="middle">assume IAM role</text>
+                  <rect class="bx" x="585" y="78" width="145" height="68" rx="10"/><text x="657" y="105" text-anchor="middle">Amazon ECR</text><text class="sub" x="657" y="124" text-anchor="middle">push SHA images</text>
+                  <rect class="bx" x="775" y="20" width="205" height="68" rx="10"/><text x="877" y="47" text-anchor="middle">GitOps Repository</text><text class="sub" x="877" y="66" text-anchor="middle">commit new image tags</text>
+                  <rect class="bx" x="775" y="174" width="205" height="68" rx="10"/><text x="877" y="201" text-anchor="middle">Argo CD on EKS</text><text class="sub" x="877" y="220" text-anchor="middle">diff + sync + health</text>
+                  <path class="ln" d="M160 112H205 M350 112H395 M540 112H585 M730 112H752V54H775 M877 88V174"/>
+                  <path class="ln" d="M775 208H735V242H657V146"/>
+                  <text class="sub" x="475" y="258" text-anchor="middle">EKS nodes pull the declared image tags from ECR during rollout</text>
+                </svg>
+              </div>
+              <div class="grid" style="margin-top:14px">
+                <div class="card"><h3>Stage 1 · CI trigger</h3>Developer pushes to the application repository. GitHub Actions checks out code and runs the configured tests and validation jobs.</div>
+                <div class="card"><h3>Stage 2 · AWS authentication</h3>GitHub obtains an OIDC identity token. AWS STS exchanges it for temporary credentials under a scoped IAM role; no long-lived AWS keys are required in GitHub secrets.</div>
+                <div class="card"><h3>Stage 3 · Build and publish</h3>Docker builds the backend, frontend, and worker images. The workflow tags them with the commit SHA and pushes them to their matching ECR repositories.</div>
+                <div class="card"><h3>Stage 4 · GitOps handoff</h3>CI updates the image tags in the separate GitOps repository and commits the change using a narrowly scoped GitHub token or GitHub App credential.</div>
+                <div class="card"><h3>Stage 5 · Argo CD sync</h3>Argo CD detects the GitOps commit, compares desired manifests with live Kubernetes resources, and applies the approved change to the placement namespace.</div>
+                <div class="card"><h3>Stage 6 · EKS rollout</h3>EC2 worker nodes pull the new ECR images. Kubernetes performs the deployment rollout and readiness/liveness checks; Argo CD reports sync and health status.</div>
+              </div>
+              <p class="legend">CI publishes images and changes Git. Argo CD performs deployment. The EKS cluster does not poll GitHub Actions for image tags; Argo CD watches the GitOps repository and Kubernetes nodes pull images from ECR.</p>
+            </section>
+
+          <div class="project__content">
+            <section id="stack">
+              <h2>Technology stack</h2>
+              <p class="lead">Each service has one clear job.</p>
+              <div class="grid">
+              <div class="card"><h3>🖥 Frontend</h3>React 19.2, Vite 8, React Router 7 (role-based <code>ProtectedRoute</code>), Tailwind 4, shadcn/ui, zustand (auth store), axios (Bearer token, 401 → /login), sonner, zod, next-themes. Served by Nginx.</div>
+              <div class="card"><h3>⚙️ Go API</h3>Go 1.25, Gin 1.12, GORM 1.31 with AutoMigrate, pgx/v5, go-redis/v9, JWT HS256 (72h), bcrypt cost 12, godotenv, JSONB via gorm datatypes.</div>
+              <div class="card"><h3>🐍 Worker</h3>Python + redis-py blocking on <code>BRPop tasks:worker</code>. Handlers: <code>generate_resume</code>, <code>send_email</code>, recruiter / student notifications via Resend.</div>
+              <div class="card"><h3>🗄 Data &amp; queue</h3>PostgreSQL 16-alpine and Redis 7-alpine with named volumes, healthchecks (<code>pg_isready</code>, <code>redis-cli ping</code>) and <code>service_healthy</code> startup ordering.</div>
+              </div>
+            </section>
+
+            <section id="data">
+              <h2>6. Data model</h2>
+              <p class="lead">All tables use GORM soft deletes.</p>
+              <div class="card scroll"><table>
+              <tr><th>Table</th><th>Key columns</th></tr>
+              <tr><td><b>students</b></td><td>email (unique), password_hash, branch, cgpa, passing_year, resume_ready, resume_source; JSONB: domains, work_experience, projects, education, certificates</td></tr>
+              <tr><td><b>recruiters</b></td><td>email (unique), domain, about, num_employees, logo_file_name</td></tr>
+              <tr><td><b>admins</b></td><td>email (unique), password_hash, role</td></tr>
+              <tr><td><b>listings</b></td><td>title, type (remote/on-site), job_type (internship/full-time), is_open, skills, vacancies, applications_num, salary_min/max, experience_years, expires_at, recruiter_id → recruiters</td></tr>
+              <tr><td><b>applications</b></td><td>student_id → students, listing_id → listings, status (applied → shortlisted → selected / rejected), applied_at</td></tr>
+              </table></div>
+            </section>
+
+            <section id="flows">
+              <h2>7. Application request workflows</h2>
+              <p class="lead">Pick a flow — the steps play automatically.</p>
+              <div class="card">
+              <div class="tabs" role="tablist" id="tabs"></div>
+              <ol class="steps" id="steps"></ol>
+              <div class="bar"><i id="prog"></i></div>
+              </div>
+              <div class="card" style="margin-top:14px">
+              <h3>Async resume generation — queue in motion</h3>
+              <div class="scroll"><svg viewBox="0 0 900 150" role="img" aria-label="Queue animation">
+              <path id="q1" class="ln" d="M150,75H300"/><path id="q2" class="ln" d="M440,75H590"/><path id="q3" class="ln" d="M730,75H790"/>
+              <rect class="bx" x="20" y="47" width="130" height="56" rx="10"/><text x="85" y="72" text-anchor="middle">Go API</text><text class="sub" x="85" y="89" text-anchor="middle">LPush gen_resume</text>
+              <rect class="bx" x="300" y="47" width="140" height="56" rx="10"/><text x="370" y="72" text-anchor="middle">Redis queue</text><text class="sub" x="370" y="89" text-anchor="middle">tasks:worker</text>
+              <rect class="bx" x="590" y="47" width="140" height="56" rx="10"/><text x="660" y="72" text-anchor="middle">Python worker</text><text class="sub" x="660" y="89" text-anchor="middle">BRPop, 5s timeout</text>
+              <rect class="bx" x="790" y="47" width="100" height="56" rx="10"/><text x="840" y="72" text-anchor="middle">PDF</text><text class="sub" x="840" y="89" text-anchor="middle">storage/resumes</text>
+              <g fill="var(--warn)"><rect width="14" height="14" rx="3" y="-7"><animateMotion dur="4s" repeatCount="indefinite" path="M150,75H300"/></rect>
+              <rect width="14" height="14" rx="3" y="-7"><animateMotion dur="4s" begin="1.3s" repeatCount="indefinite" path="M150,75H300"/></rect></g>
+              <g fill="var(--acc2)"><rect width="14" height="14" rx="3" y="-7"><animateMotion dur="4s" begin="2s" repeatCount="indefinite" path="M440,75H590"/></rect></g>
+              <g fill="var(--ok)"><circle r="6"><animateMotion dur="4s" begin="3s" repeatCount="indefinite" path="M730,75H790"/></circle></g>
+              </svg></div>
+              <div class="legend">The student gets an email (<code>notify_student_resume_ready</code>) and downloads via <code>/resume/download</code> with <code>Content-Disposition: attachment</code>.</div>
+              </div>
+            </section>
+
+
+            <section id="k8s">
+              <h2>5. Kubernetes runtime — Amazon EKS</h2>
+              <p class="lead">The AWS deployment uses the EKS control plane with EC2 worker nodes. Kubernetes Deployments and Services run the frontend, Go API, and Python worker in the <code>placement</code> namespace. The AWS Load Balancer Controller watches the Ingress and provisions/configures the ALB.</p>
+              <div class="card scroll">
+                <svg viewBox="0 0 1000 350" role="img" aria-label="Amazon EKS runtime architecture">
+                  <rect x="15" y="20" width="970" height="310" rx="14" fill="none" stroke="var(--acc)" stroke-width="1.5"/>
+                  <text x="35" y="47">AMAZON EKS CLUSTER · placement namespace</text>
+                  <rect class="bx" x="45" y="75" width="170" height="58" rx="9"/><text x="130" y="99" text-anchor="middle">AWS ALB</text><text class="sub" x="130" y="117" text-anchor="middle">HTTPS listener · ACM</text>
+                  <rect class="bx" x="285" y="75" width="180" height="58" rx="9"/><text x="375" y="99" text-anchor="middle">Ingress</text><text class="sub" x="375" y="117" text-anchor="middle">ALB Controller-managed</text>
+                  <path class="ln" d="M215 104H285"/>
+                  <rect class="bx" x="85" y="190" width="175" height="65" rx="9"/><text x="172" y="216" text-anchor="middle">Frontend Deployment</text><text class="sub" x="172" y="236" text-anchor="middle">React / Nginx · Service :80</text>
+                  <rect class="bx" x="365" y="190" width="175" height="65" rx="9"/><text x="452" y="216" text-anchor="middle">API Deployment</text><text class="sub" x="452" y="236" text-anchor="middle">Go Gin · Service :8080</text>
+                  <rect class="bx" x="645" y="190" width="175" height="65" rx="9"/><text x="732" y="216" text-anchor="middle">Worker Deployment</text><text class="sub" x="732" y="236" text-anchor="middle">Python background jobs</text>
+                  <path class="ln" d="M375 133V160H172V190 M375 160H452V190 M375 160H732V190"/>
+                  <rect class="bx" x="850" y="75" width="110" height="58" rx="9"/><text x="905" y="99" text-anchor="middle">Amazon ECR</text><text class="sub" x="905" y="117" text-anchor="middle">image registry</text>
+                  <path class="ln" d="M850 104H820V160H732V190"/>
+                  <text class="sub" x="500" y="292" text-anchor="middle">EC2 managed node group runs pods; Kubernetes Services provide stable in-cluster discovery</text>
+                  <text class="sub" x="500" y="312" text-anchor="middle">API and worker connect privately to RDS, Redis and EFS using configured credentials and network permissions</text>
+                </svg>
+              </div>
+              <div class="grid" style="margin-top:14px">
+                <div class="card"><h3>Cluster and nodes</h3>Amazon EKS provides the managed Kubernetes control plane. EC2 managed node groups provide CPU and memory for the application pods.</div>
+                <div class="card"><h3>Ingress and traffic</h3>A Kubernetes Ingress is reconciled by AWS Load Balancer Controller into an internet-facing ALB. ALB routes to healthy pod IP targets based on configured paths.</div>
+                <div class="card"><h3>Image delivery</h3>Worker nodes use their IAM role to authenticate to ECR and pull the image versions declared by the GitOps manifests.</div>
+                <div class="card"><h3>Health and rollout</h3>Deployments use readiness/liveness probes and rolling updates. Verify pod readiness, service endpoints, ALB target health, and Argo CD application health after releases.</div>
+              </div>
+              <p class="legend">The earlier Kind cluster is useful for local development and testing. It is not the AWS production runtime; the AWS deployment described here uses EKS, EC2 nodes, ALB, ECR, RDS, ElastiCache and EFS.</p>
+            </section>
+
+
+            <section id="ops">
+              <h2>6. Operations, security and observability</h2>
+              <p class="lead">Operational checks span the AWS infrastructure, Kubernetes platform, public load balancer, and managed data services. Collectors and dashboards must be configured explicitly; the presence of an AWS resource alone does not mean its application logs are automatically visible.</p>
+              <div class="grid">
+                <div class="card"><h3>CloudWatch</h3>Use CloudWatch metrics, logs, dashboards and alarms for configured AWS resources such as EC2, ALB, RDS, ElastiCache and EFS. EKS container log collection and Container Insights require the relevant configuration.</div>
+                <div class="card"><h3>IAM and workload security</h3>Use GitHub OIDC for CI, least-privilege IAM roles, node permissions for ECR pulls, and IRSA/EKS Pod Identity for AWS controllers or workloads that need AWS API access.</div>
+                <div class="card"><h3>Network boundaries</h3>Keep RDS and Redis private. Allow PostgreSQL, Redis and NFS traffic only from the intended EKS node/pod security groups. Avoid public database access.</div>
+                <div class="card"><h3>Secrets and encryption</h3>Keep DB passwords, JWT secrets and third-party API keys out of Git. Consider AWS Secrets Manager and KMS-backed encryption for managed secrets and supported resources.</div>
+                <div class="card"><h3>Release verification</h3>Check Argo CD sync/health, Deployment rollout status, pod logs, readiness probes, ALB target health, and application health endpoints after each deployment.</div>
+                <div class="card"><h3>Cost controls</h3>Review NAT Gateway, ALB, EKS, EC2, RDS, Redis and EFS costs. Use Terraform plans and AWS billing alerts; stop or destroy resources only with a deliberate recovery plan.</div>
+              </div>
+              <div class="card" style="margin-top:14px">
+                <h3>Release verification commands</h3>
+                <pre><code>kubectl get nodes
+kubectl get pods -n placement
+kubectl get ingress -n placement
+kubectl rollout status deployment/api -n placement
+kubectl get applications -n argocd
+argocd app get placement
+aws elbv2 describe-load-balancers --region ap-south-1
+aws rds describe-db-instances --region ap-south-1</code></pre>
+              </div>
+            </section>
+
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <p class="footer__copy">CareerBridge · AWS architecture, Terraform &amp; GitOps delivery</p>
+      </div>
+    </footer>
+
+    <script>
+    const F={
+    "Authentication":["POST /api/auth/{student,recruiter,admin}/login — Go validates the bcrypt hash","Returns an HS256 JWT (user_id, role, 72h expiry)","Frontend stores the token; axios sends Authorization: Bearer on every request","Gin Auth(role) middleware verifies the token and enforces role-based access","TokenExpiryWatcher warns 5 minutes before expiry and auto-logs out"],
+    "Browse & Apply":["GET /api/listings — public, open listings only, with filters (job_type, type, salary_min, experience, order)","POST /api/student/listings/:id/apply — checks duplicates and that the listing is open","Creates the Application and increments applications_num","Enqueues notify_recruiter_new_application on Redis","Recruiter updates status via PUT /api/recruiter/applications/:id/status; student gets an email"],
+    "Resume generation":["POST /resume/generate — sets resume_ready=false, resume_source=generating","API pushes {task: gen_resume, user_id} to Redis","Python worker BRPops the task and writes a PDF to storage/resumes/","Worker updates the DB and enqueues notify_student_resume_ready","GET /resume/download serves the PDF from the shared volume"],
+    "File uploads":["POST /students/:id/pfp, /students/:id/resume, /recruiters/:id/logo","API saves to STORAGE_PATH/{pfps,resumes,logos}","Filename column updated in PostgreSQL","Nginx and Ingress proxy /files to the API for serving"]};
+    const tabs=document.getElementById('tabs'),ol=document.getElementById('steps'),prog=document.getElementById('prog');
+    let cur,i=0,t;
+    function show(k){cur=k;i=0;[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));
+    ol.innerHTML=F[k].map(s=>'<li>'+s.replace(/</g,'&lt;')+'</li>').join('');tick();}
+    function tick(){const L=[...ol.children];L.forEach((l,j)=>l.classList.toggle('on',j===i));prog.style.width=((i+1)/L.length*100)+'%';}
+    Object.keys(F).forEach(k=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b);});
+    setInterval(()=>{i=(i+1)%F[cur].length;tick();},2200);
+    show('Authentication');
+    </script>
+  </body>
+</html>
