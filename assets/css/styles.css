@@ -282,20 +282,23 @@ img {
   line-height: 1.7;
   color: #555;
   text-align: justify;
-  margin: 0 auto;
-  max-width: 720px;
+  text-align-last: justify;
+  margin: 0;
+  width: 100%;
 }
 
 @media screen and (min-width: 768px) {
   .about__container {
-    text-align: center;
+    text-align: left;
     align-items: center;
-    justify-items: center;
+    justify-items: flex-start;
   }
 
   .about__text {
-    margin: 0 auto;
+    margin: 0;
+    width: 100%;
     text-align: justify;
+    text-align-last: justify;
   }
 }
 
